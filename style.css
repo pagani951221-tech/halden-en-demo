@@ -13,6 +13,7 @@ small{font-size:1rem;color:var(--soft)}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--ink);color:#fff;padding:12px 16px;z-index:9}
 
+.phone,.tray{display:none}
 .cover img{height:min(66vh,860px);min-height:380px;object-fit:cover;object-position:50% 19%}
 .title{padding:clamp(14px,1.6vw,26px) var(--pad) clamp(36px,4vw,64px)}
 .title h1{margin-left:-.05em}
@@ -76,27 +77,89 @@ dialog button{display:block;width:100%;min-height:52px;background:var(--panel)}
 
 @media(min-width:1650px){.cover img{object-position:50% 24%}}
 @media(max-width:900px){
+  :root{--pad:max(clamp(20px,3.6vw,52px),env(safe-area-inset-left))}
   .cover img{height:58vh}
   .prices{grid-template-columns:1fr;gap:20px}
   .side{display:contents}
   .side>p{margin-top:-10px}
   #len{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
   #len span{justify-content:center;border:1px solid var(--line);margin-right:-1px}#len small{display:none}
-  /* the running total stays on screen while you tick */
-  .sum{position:sticky;top:0;z-index:1;background:var(--panel);border:0;border-bottom:1px solid var(--ink);min-height:0;padding:10px 0 12px}
-  .sum p+p{margin-top:4px;line-height:1.35}
+  .sum{display:none}
   .facts nav{margin:0 0 0 -6px;flex-basis:100%}
   .visit{grid-template-columns:1fr;gap:16px}.visit>div+h2{margin-top:36px}
 }
-@media(max-width:640px){
-  .cover img{height:52vh}
-  .facts{gap:12px 28px}
-  .list input{scroll-margin:150px 0 20px}
-  .list label{grid-template-columns:40px 1fr auto;column-gap:10px}.list input{margin-right:-10px}.list .n{grid-row:1/3;grid-column:2}
-  .p{grid-column:3;grid-row:1;align-self:end}.t{grid-column:3;grid-row:2;align-self:start;font-size:1rem}
-  .list input{grid-row:1/3}
-  .sheet{grid-template-columns:repeat(12,1fr);grid-auto-rows:9vw;gap:4px}
-  .s1{grid-column:1/8;grid-row:1/9}.s2{grid-column:8/13;grid-row:1/6}.s5{grid-column:8/13;grid-row:6/9}
-  .s3{grid-column:1/13;grid-row:9/15}.s4{grid-column:1/6;grid-row:15/21}.s6{grid-column:6/13;grid-row:15/21}
+/* phones and small tablets: the length stays at the top, the total at the thumb */
+@media(max-width:900px){
+  #len{position:sticky;top:0;z-index:2;background:var(--panel);padding:8px 0 10px}
+  #len span{min-height:48px;padding:8px}#len label:active span{background:var(--line)}#len label:active :checked+span{background:var(--ink)}
+  .list label,.tray-top,.sheet button,#look button{-webkit-tap-highlight-color:transparent}
+  .list input{scroll-margin:90px 0 110px}
+  .tray{display:block;position:fixed;z-index:4;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1);touch-action:none}
+  .tray.up{transform:translateY(calc(100% - 68px - env(safe-area-inset-bottom)))}
+  .tray.open{transform:none}
+  .tray-top{display:flex;align-items:center;gap:12px;width:100%;height:66px;padding:0 var(--pad);text-align:left}
+  .tray-top:active{background:var(--panel)}
+  .tray-top>span{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;line-height:1.15}
+  .tray b{font:500 1.6rem/1.1 "Red Hat Display",Arial,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  #tray-n{grid-row:2;color:var(--soft);font-size:1rem}#tray-sum{grid-column:2;grid-row:1/3;font-size:2.4rem}
+  .tray svg{transition:transform .3s}.tray.open svg{transform:rotate(180deg)}
+  #tray-more{padding:4px var(--pad) 12px}
+  #tray-more table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  #tray-more th,#tray-more td{font-weight:400;text-align:left;padding:10px 0;border-top:1px solid var(--line);vertical-align:baseline}
+  #tray-more td{text-align:right;white-space:nowrap;padding-left:14px}
+  .less{color:var(--soft)}
+  #tray-more p{margin-top:12px}#tray-more a{display:flex;align-items:center;min-height:44px;width:max-content}
+
+  #look{width:100%;height:100%;max-width:none;max-height:none;margin:0;background:var(--bg);color:var(--ink);overscroll-behavior:none;overflow:hidden}
+  #look[open]{display:flex;flex-direction:column;animation:come .24s cubic-bezier(.2,.8,.2,1)}
+  #look::backdrop{background:var(--bg)}
+  .track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;outline:0;padding-top:env(safe-area-inset-top)}
+  .track::-webkit-scrollbar{display:none}
+  .track>div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;min-height:0}
+  .track.near{overflow:hidden;touch-action:none}
+  .track img{width:auto;height:auto;max-width:100%;max-height:100%;will-change:transform;user-select:none}
+  .track:focus-visible{outline:0}
+  .cap{padding:14px var(--pad) 12px;text-align:center;min-height:6em;text-wrap:balance}
+  #look button{min-height:56px;margin:0 var(--pad) calc(16px + env(safe-area-inset-bottom));width:auto;border:1px solid var(--ink);background:none;font-size:1.125rem}
+  #look button:active{background:var(--ink);color:#fff}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes come{from{opacity:0;transform:scale(.97)}}
+@media(max-width:640px){
+  .phone{display:block}
+  .cover img{height:min(56svh,113vw);object-position:50% 0}
+  h1{font-size:21.2vw;line-height:.88}
+  h2{font-size:2.35rem}
+  .title{padding:16px var(--pad) 26px}.title h1{white-space:nowrap}
+  .facts{display:block;margin-top:18px}.facts p:first-child{display:flex;justify-content:space-between}.facts p:first-child br{display:none}
+  .facts nav{justify-content:space-between;margin:12px 0 0;border-top:1px solid var(--line)}.facts nav a{padding:6px 0 0}
+  .facts nav a:active{opacity:.5}
+
+  .prices{gap:0;padding:44px 0 40px}
+  .side>*,.list{margin-left:var(--pad)!important;margin-right:var(--pad)!important}
+  .side>p{margin-top:10px!important}
+  #len{margin:14px 0 0!important;padding:8px var(--pad) 10px}
+  .list fieldset+fieldset{margin-top:20px}
+  .list legend{font:500 1.7rem/1.2 "Red Hat Display",Arial,sans-serif;letter-spacing:-.02em;padding:14px 0 12px}
+  .list label{position:relative;grid-template-columns:36px 1fr auto;column-gap:8px;grid-template-rows:auto 1fr;align-items:start;min-height:72px;padding:13px var(--pad);margin:0 calc(var(--pad)*-1);border:0}
+  .list label::before,.list label::after{content:"";position:absolute;left:var(--pad);right:var(--pad);top:0;height:1px;background:var(--line)}
+  /* a ticked service is underlined by one long strand */
+  .list label::after{top:auto;bottom:-1px;height:2px;z-index:1;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .38s cubic-bezier(.3,.7,.1,1)}
+  .list label:has(:checked)::after{transform:none}
+  .list label:hover{background:none}.list label:active{background:var(--bg)}
+  .list .n{grid-row:1/3;grid-column:2}.n small{text-wrap:balance}
+  .p{grid-column:3;grid-row:1;font-size:1.1875rem;line-height:1.35}.t{grid-column:3;grid-row:2;font-size:1rem;line-height:1.35;white-space:nowrap}
+  .list input{grid-row:1/3;margin-top:-9px}
+
+  .photos{padding-top:52px}
+  .sheet{grid-template-columns:repeat(12,1fr);grid-auto-rows:9vw;gap:4px;margin-top:20px}
+  .sheet button{transition:transform .2s}.sheet button:active{transform:scale(.97);transition-duration:.06s}
+  .sheet img{object-position:50% 50%!important}
+  .s1{grid-column:1/8;grid-row:1/9}.s2{grid-column:8/13;grid-row:1/9}
+  .s6{grid-column:1/13;grid-row:9/16}
+  .s4{grid-column:1/5;grid-row:16/20}.s5{grid-column:5/9;grid-row:16/20}.s3{grid-column:9/13;grid-row:16/20}
+  .visit{padding:52px var(--pad) 48px}.visit>div+h2{margin-top:28px}
+  .hours{font-size:min(1.6rem,6.3vw)}
+  footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+}
+@media(max-width:900px) and (max-height:500px){.cover img{height:64svh;min-height:0}#len{position:static}.cap{min-height:0;padding:6px var(--pad)}#look button{min-height:44px;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tray,.tray svg,.list label::after,.sheet button{transition:none!important}#look[open]{animation:none}}
