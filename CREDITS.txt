@@ -1,4 +1,4 @@
-Halden Hair Studio — concept demo (fictional business)
+Halden Hair Studio: fictional demo
 
 Photos: Unsplash License (free for commercial use, no attribution required; credited anyway)
 https://unsplash.com/license
@@ -12,5 +12,4 @@ finish.jpg  / @jennaoslin       / https://unsplash.com/photos/MmDO1-ezCE4
 curl.jpg    / @bayleejadegramling / https://unsplash.com/photos/MMz03PyCOZg
 mono.jpg    / @armedshutter     / https://unsplash.com/photos/UqT55tGBqzI
 
-Fonts: Anton, Hanken Grotesk, Newsreader (SIL Open Font License, via Google Fonts)
-Scripts: Lenis 1.3.32 (MIT)
+Fonts: Red Hat Display, Red Hat Text (SIL Open Font License, via Google Fonts)

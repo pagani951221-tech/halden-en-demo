@@ -1,193 +1,92 @@
 <!DOCTYPE html>
-<html lang="en" class="pre">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halden Hair Studio — Concept demo</title>
-<meta name="description" content="Concept demo website for a fictional small hair salon: cuts, colour and styling. Not a real business.">
+<title>Halden Hair Studio | Haircuts and colour, full price list (fictional demo)</title>
+<meta name="description" content="Demo website for a fictional hair studio: haircuts and colour, a full sample price list with times for short, medium and long hair, and opening hours. Not a real business.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#DCE3EA">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('halden-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<meta name="theme-color" content="#E7E8E7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<div class="intro" aria-hidden="true">
-  <div class="ip ip-t"><span class="iw">HALDEN</span></div>
-  <div class="ip ip-b"><span class="iw">HALDEN</span></div>
-  <i class="cutline"></i>
-  <svg class="scissors" viewBox="0 0 124 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-    <g class="bl bl-a"><circle cx="9" cy="30" r="7" pathLength="1"/><path d="M16 30H121" pathLength="1"/></g>
-    <g class="bl bl-b"><circle cx="9" cy="30" r="7" pathLength="1"/><path d="M16 30H121" pathLength="1"/></g>
-    <circle cx="60" cy="30" r="2.6" fill="currentColor" stroke="none"/>
-  </svg>
-  <p class="intro-sub">Hair Studio · Concept demo</p>
-</div>
-<div class="progress" aria-hidden="true"><i></i></div>
-<div class="cursor hide" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span>Open</span></i></div>
-
-<header class="nav">
-  <a class="brand" href="#top">Halden<small>Hair Studio</small></a>
-  <nav aria-label="Main">
-    <a href="#appointment">The appointment</a>
-    <a href="#finder">Find your time</a>
-    <a href="#visit">Visit</a>
-  </nav>
-  <a class="btn btn-sm mag" href="#finder">Book a chair</a>
-</header>
-
-<main id="top">
-  <!-- HERO: magazine cover -->
-  <section class="hero">
-    <p class="mast lines" aria-hidden="true"><span><span>HALDEN</span></span></p>
-    <div class="cover-meta reveal">
-      <span>Issue 01</span><span>Cut · Colour · Styling</span><span class="tag-demo">Concept demo</span>
-    </div>
-    <figure class="hero-img">
-      <img src="img/hero.jpg" alt="Woman in a dark coat flipping her long hair mid-air against a pale wall" width="1400" height="2100" fetchpriority="high">
-      <figcaption class="fig">Fig. 00 — Movement, kept.</figcaption>
-    </figure>
-    <div class="hero-copy">
-      <h1 class="lines">
-        <span><span>Cut close</span></span>
-        <span><span>to who</span></span>
-        <span><span>you <em>are.</em></span></span>
-      </h1>
-      <p class="lead reveal">A small studio for cuts, colour and blow-dries. One stylist per chair, one client at a time, and a consult before anyone picks up scissors.</p>
-      <div class="cta reveal">
-        <a class="btn mag" href="#finder">Find your appointment</a>
-        <a class="link" href="#appointment">How a visit goes ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="track">
-      <span>Cut</span><i>/</i><span>Colour</span><i>/</i><span>Gloss</span><i>/</i><span>Blow-dry</span><i>/</i><span>Fringe trims</span><i>/</i><span>Cut</span><i>/</i><span>Colour</span><i>/</i><span>Gloss</span><i>/</i><span>Blow-dry</span><i>/</i><span>Fringe trims</span><i>/</i>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <div class="cover">
+    <img src="img/hero.jpg" alt="Woman in a dark coat throwing her long brown hair back against a pale wall" width="1400" height="2100" fetchpriority="high">
   </div>
-
-  <!-- PINNED: one appointment, four moments -->
-  <section class="appt" id="appointment" aria-label="One appointment, four moments">
-    <div class="appt-pin">
-      <div class="appt-head">
-        <p class="eyebrow">One appointment, four moments</p>
-        <p class="num" aria-hidden="true"><span class="n-wrap"><span class="n on">01</span><span class="n">02</span><span class="n">03</span><span class="n">04</span></span><small>/04</small></p>
-        <div class="ticks" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-      </div>
-      <div class="steps">
-        <article class="step on"><b>Moment 1 · about 10 min</b><h2>The consult</h2><p>We sit down before the cape goes on. How you wear it, how long you spend on it each morning, what didn’t work last time.</p></article>
-        <article class="step"><b>Moment 2 · about 10 min</b><h2>Wash &amp; section</h2><p>A slow wash with a scalp rinse, then the hair is sectioned and clipped so every part of the cut has a plan.</p></article>
-        <article class="step"><b>Moment 3 · 20 to 40 min</b><h2>The cut</h2><p>Scissors for shape, clippers only where you asked for them. We check the line dry as well as wet.</p></article>
-        <article class="step"><b>Moment 4 · about 15 min</b><h2>The finish</h2><p>A blow-dry that shows how the cut sits, and a two-minute lesson on doing it yourself at home.</p></article>
-      </div>
-      <div class="spread">
-        <button class="sp zoomable" data-full="img/consult.jpg" aria-label="Enlarge photo: stylist with a client in a bright salon"><span class="sp-in"><img src="img/consult.jpg" alt="" width="1100" height="1650" loading="lazy"></span><span class="fig">Fig. 01 — The consult</span></button>
-        <button class="sp zoomable" data-full="img/wash.jpg" aria-label="Enlarge photo: wet hair sectioned with clips"><span class="sp-in"><img src="img/wash.jpg" alt="" width="1100" height="1375" loading="lazy"></span><span class="fig">Fig. 02 — Wash &amp; section</span></button>
-        <button class="sp zoomable" data-full="img/cut.jpg" aria-label="Enlarge photo: close-up of a clipper cut"><span class="sp-in"><img src="img/cut.jpg" alt="" width="1100" height="1650" loading="lazy"></span><span class="fig">Fig. 03 — The cut</span></button>
-        <button class="sp zoomable" data-full="img/finish.jpg" aria-label="Enlarge photo: round brush styling long blonde hair"><span class="sp-in"><img src="img/finish.jpg" alt="" width="1100" height="1650" loading="lazy"></span><span class="fig">Fig. 04 — The finish</span></button>
-      </div>
+  <header class="title">
+    <h1>Haircuts and colour</h1>
+    <div class="facts">
+      <p><strong>Halden Hair Studio</strong><br>Fictional demo</p>
+      <p>48 Sample Street, Halden<br><span id="open-now">Open Tuesday to Saturday</span></p>
+      <nav aria-label="Main">
+        <a href="#prices">Prices</a>
+        <a href="#photos">Photos</a>
+        <a href="#visit">Hours and first visit</a>
+      </nav>
     </div>
-  </section>
+  </header>
 
-  <!-- LOOKBOOK spread -->
-  <section class="look" aria-label="Lookbook">
-    <div class="look-text">
-      <p class="eyebrow">The lookbook</p>
-      <h2 class="lines"><span><span>Shape first.</span></span><span><span><em>Shine after.</em></span></span></h2>
-      <p class="dek reveal">A good cut still looks right on day nine, when you did it yourself in five minutes.</p>
+  <form class="prices" id="prices">
+    <div class="side">
+      <h2>Prices and times</h2>
+      <p>Choose your hair length, then tick what you would like done. All prices are samples.</p>
+      <fieldset id="len">
+        <legend class="sr">Hair length</legend>
+        <label><input type="radio" name="len" value="0"><span>Short <small>above the ears</small></span></label>
+        <label><input type="radio" name="len" value="1" checked><span>Medium <small>to the shoulders</small></span></label>
+        <label><input type="radio" name="len" value="2"><span>Long <small>past the shoulders</small></span></label>
+      </fieldset>
+      <div class="sum" id="sum" aria-live="polite"></div>
     </div>
-    <button class="lk lk-1 zoomable" data-speed="-.08" data-full="img/mono.jpg" aria-label="Enlarge photo: black and white portrait, hair moving across the face"><img src="img/mono.jpg" alt="" width="1100" height="1714" loading="lazy"><span class="fig">Texture</span></button>
-    <button class="lk lk-2 zoomable" data-speed=".1" data-full="img/curl.jpg" aria-label="Enlarge photo: stylist curling long brown hair with an iron"><img src="img/curl.jpg" alt="" width="1100" height="1957" loading="lazy"><span class="fig">Soft curl</span></button>
-    <button class="lk lk-3 zoomable" data-speed="-.04" data-full="img/cut.jpg" aria-label="Enlarge photo: close-up of a short clipper cut"><img src="img/cut.jpg" alt="" width="1100" height="1650" loading="lazy"><span class="fig">Short back</span></button>
-  </section>
+    <div class="list" id="list"></div>
+  </form>
 
-  <!-- FINDER (interactive) -->
-  <section class="finder" id="finder">
-    <div class="sec-head">
-      <p class="eyebrow">Find your appointment</p>
-      <h2 class="lines"><span><span>How long should</span></span><span><span>you <em>book?</em></span></span></h2>
-      <p class="note">Pick your hair length and a service. Times and prices are sample content for this demo.</p>
-    </div>
-    <div class="fd">
-      <div class="fd-pick">
-        <fieldset>
-          <legend><span>01</span> Your hair today</legend>
-          <div class="opts len" id="fd-len">
-            <button type="button" class="opt" aria-pressed="false" data-v="short"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="6"/><path d="M11 19C10 9 15 4 20 4s10 5 9 15"/></svg>Short</button>
-            <button type="button" class="opt" aria-pressed="true" data-v="medium"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="6"/><path d="M10 29C9 11 14 4 20 4s11 7 10 25"/></svg>Medium</button>
-            <button type="button" class="opt" aria-pressed="false" data-v="long"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="18" r="6"/><path d="M9 38C8 11 14 4 20 4s12 7 11 34"/></svg>Long</button>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend><span>02</span> What you’d like</legend>
-          <div class="opts svc" id="fd-svc">
-            <button type="button" class="opt" aria-pressed="true" data-v="cut"><b>Cut</b><small>Consult, wash, cut, finish</small></button>
-            <button type="button" class="opt" aria-pressed="false" data-v="colour"><b>Colour</b><small>All-over or roots, with gloss</small></button>
-            <button type="button" class="opt" aria-pressed="false" data-v="both"><b>Cut + colour</b><small>The full chair</small></button>
-            <button type="button" class="opt" aria-pressed="false" data-v="blow"><b>Blow-dry</b><small>Wash and style only</small></button>
-          </div>
-        </fieldset>
-      </div>
-      <div class="fd-out" aria-live="polite">
-        <p class="fd-label">Book this long</p>
-        <p class="fd-time" id="fd-time">1h</p>
-        <div class="fd-bar" id="fd-bar" aria-hidden="true"></div>
-        <ul class="fd-legend" id="fd-legend"></ul>
-        <div class="fd-foot">
-          <p class="fd-price"><span>Sample price</span><strong id="fd-price">$68</strong></p>
-          <p class="fd-msg" id="fd-msg"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="reviews">
-    <p class="eyebrow">Reviews</p>
-    <div class="review-slot reveal">
-      <p>Your real Google reviews can appear here.</p>
-      <small>This demo shows no reviews, because the studio isn’t real.</small>
+  <section class="photos" id="photos">
+    <h2>Photos</h2>
+    <p>Stock photos, holding the place of the studio’s own work. Choose one to see it whole.</p>
+    <div class="sheet">
+      <button type="button" class="s1" aria-label="See the whole photo: hair blowing across a woman’s face, black and white"><img src="img/mono.jpg" alt="" width="1100" height="1714" loading="lazy"></button>
+      <button type="button" class="s2" aria-label="See the whole photo: long brown hair being curled with an iron"><img src="img/curl.jpg" alt="" width="1100" height="1957" loading="lazy"></button>
+      <button type="button" class="s3" aria-label="See the whole photo: clippers cutting short dark hair above the ear"><img src="img/cut.jpg" alt="" width="1100" height="1650" loading="lazy"></button>
+      <button type="button" class="s4" aria-label="See the whole photo: long blonde hair on a round brush"><img src="img/finish.jpg" alt="" width="1100" height="1650" loading="lazy"></button>
+      <button type="button" class="s5" aria-label="See the whole photo: wet hair clipped up and cut straight with scissors"><img src="img/wash.jpg" alt="" width="1100" height="1375" loading="lazy"></button>
+      <button type="button" class="s6" aria-label="See the whole photo: stylist working behind a client in a bright salon"><img src="img/consult.jpg" alt="" width="1100" height="1650" loading="lazy"></button>
     </div>
   </section>
 
   <section class="visit" id="visit">
-    <div class="sec-head">
-      <p class="eyebrow">Visit the studio</p>
-      <h2 class="lines"><span><span>Four chairs,</span></span><span><span><em>no rush.</em></span></span></h2>
+    <h2>Your first visit</h2>
+    <div>
+      <p>Come with your hair dry and the way you normally wear it, so we can see how it falls. Bring a photo if you have one. A photo of a cut you hated is just as useful.</p>
+      <p>We talk for ten minutes before washing anything. If you want a colour we have not used on you before, we need to test a little on your skin two days ahead. It takes five minutes and you can drop in for it.</p>
+      <p>If you are not happy when you get home, ring within ten days and we will put it right for nothing.</p>
     </div>
-    <div class="visit-grid">
-      <dl class="hours reveal">
-        <div><dt>Tue – Fri</dt><dd>10:00 – 19:00</dd></div>
-        <div><dt>Saturday</dt><dd>9:00 – 17:00</dd></div>
-        <div><dt>Sun – Mon</dt><dd>Closed</dd></div>
-      </dl>
-      <div class="address reveal">
-        <p class="addr">48 Sample Street<br>Halden <span class="tag">concept address</span></p>
-        <p>First visit? Leave ten extra minutes for the consult. Bring a photo of a cut you like, or one you never want again.</p>
-        <a class="btn mag" href="#finder">Find your appointment</a>
-      </div>
+    <h2>Opening hours</h2>
+    <div>
+      <ul class="hours">
+        <li data-d="2,3,4,5">Tuesday to Friday, 10 am to 7 pm</li>
+        <li data-d="6">Saturday, 9 am to 5 pm</li>
+        <li data-d="0,1">Sunday and Monday, closed</li>
+      </ul>
+      <p>Book by phone on (555) 010-0172, a sample number, or at the desk. 48 Sample Street, Halden is a made-up address.</p>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <p class="foot-mast" aria-hidden="true"><span>HALDEN</span></p>
-  <p><strong>Concept demo — not a real business.</strong> Name, address, hours, services and prices are sample content.</p>
-  <p>Photos from <a href="https://unsplash.com">Unsplash</a> (see CREDITS.txt). Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
+<footer>
+  <p><strong>Halden Hair Studio is a fictional demo, not a real business.</strong> The name, address, phone number, hours, services and prices are samples.</p>
+  <p>Photos from <a href="https://unsplash.com">Unsplash</a>, listed in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
-  <img alt="" id="lb-img">
-  <button class="lb-close" type="button" aria-label="Close">×</button>
+<dialog id="big" aria-label="Whole photo">
+  <img alt="">
+  <button type="button">Close</button>
 </dialog>
-
-<script src="lenis.min.js" defer></script>
-<script src="smooth.js" defer></script>
-<script src="motion.js" defer></script>
-<script src="finder.js" defer></script>
-<script src="perf.js" defer></script>
+<script src="finder.js?v=2" defer></script>
 </body>
 </html>
