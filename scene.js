@@ -4,7 +4,7 @@
 (() => {
   const R = document.documentElement, q = s => document.querySelector(s), { min, max, abs, sin, cos, exp, hypot, log2, sign, round, PI } = Math;
   const cl = (x, a = 0, b = 1) => min(b, max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, lp = (a, b, t) => a + (b - a) * t;
-  const cv = q('#hair'), sec = q('.show'), pin = q('.pin'), img = q('.still img'), caps = [...document.querySelectorAll('.caps>li')], VER = '?v=13';
+  const cv = q('#hair'), sec = q('.show'), pin = q('.pin'), img = q('.still img'), caps = [...document.querySelectorAll('.caps>li')], VER = '?v=14';
   // the head somebody chose under "Your hair"; medium, waves, balayage is the last picture of the film
   const pick = { len: 1, bend: 1, col: 'balayage' }, head = k => `${pick.len}${pick.bend}${pick.col}` == '11balayage' ? `img/s6${k == 'm' ? '-m' : ''}.webp` : `your/${k}/${pick.len}${pick.bend}${pick.col || 'none'}.webp`;
   const still = () => { R.classList.add('no3d'); window.HAIR = { set(o) { Object.assign(pick, o); q('.c6').style.setProperty('--im', `url(${head(innerWidth / innerHeight < .95 ? 'm' : 'd')}${VER})`); } }; };
@@ -35,16 +35,17 @@
     const edge = /img\/[ab]-/.test(n) && rim(b); await tick(); gl.bindTexture(gl.TEXTURE_2D, x); gl.generateMipmap(gl.TEXTURE_2D); b.close(); go = 1; return { x, w, h, edge };
   };
 
+  const even = (v, r) => v.map((_, i) => { let s = 0, n = 0; for (let k = -r; k <= r; k++) if (v[i + k] !== undefined) { s += v[i + k] * (r + 1 - abs(k)); n += r + 1 - abs(k); } return s / n; });
   // how far the hair reaches left and right in every row of the comb's map (hair is warmer than anything behind it), in cm
   const rim = b => {
     const w = round(b.width / 6), h = round(b.height / 6), c = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true }), L = [], M = []; c.imageSmoothingQuality = 'high'; c.drawImage(b, 0, 0, w, h); const d = c.getImageData(0, 0, w, h).data, u = w / K.w;
     for (let j = 0; j < GH; j++) { const y = min(h - 1, max(0, round((K.Y - (Z(j) + 9) * K.pc) * u))), hair = i => { const k = (y * w + i) * 4; return d[k] - d[k + 2] > 20; }, cm = i => ((i + .5) / u - K.x0 - K.X) / K.pc; let a = 0, z = w - 1; while (a < w && !(hair(a) && hair(a + 1))) a++; while (z > 0 && !(hair(z) && hair(z - 1))) z--; L.push(a < z ? max(-17, cm(a)) : -2); M.push(a < z ? min(17, cm(z)) : 2); }
-    const soft = v => v.map((_, i) => { let s = 0, n = 0; for (let k = -3; k <= 3; k++) if (v[i + k] !== undefined) { s += v[i + k] * (4 - abs(k)); n += 4 - abs(k); } return s / n; }); return [soft(L), soft(M)]; };
+    return [even(L, 3), even(M, 3)]; };
 
   // ── the one shader
   const FS = `#version 300 es
 precision highp float;precision highp sampler2D;
-uniform sampler2D a,b,s,n,c,h,e;   // two pictures; a sharp one and the one that follows it; the comb; where it has been; how wide the hair is in every row, slept on and combed
+uniform sampler2D a,b,s,n,c,h,e;   // two pictures; a sharp one and the one that follows it; the comb; where it has been; how wide the hair is in every row, slept on and combed, and beside it how far either side is combed
 uniform vec4 V;                  // px a point, the corner of the window in px, height of the canvas
 uniform vec4 S;                  // the window in points; level of detail, as seen and blurred
 uniform vec4 P;                  // the first screen: 1; way from a to b; how much of the sharp one; how far the next one has come down over it
@@ -65,7 +66,7 @@ vec3 combed(vec2 p){
   // a little air in the lengths; only where there is hair
   vec3 y=textureLod(b,p/S.xy,4.5).rgb;float hr=smoothstep(.0,.10,y.r-y.b);d+=hr*A.y*A.x*smoothstep(16.,58.,z.y)*vec2(sin(A.z*1.1+z.y*.12+z.x*.22)+.5*sin(A.z*1.9+z.x*.55),.2*sin(A.z*1.5+z.x*.4));
   // slept on it is wider than combed: both pictures are drawn to the outline that is due here, so that no outline shows twice
-  vec4 W=texture(e,vec2(.5,clamp((p.y-G.y)/G.w,0.,1.)));float x=z.x-17.,l=mix(W.x,W.z,texture(h,vec2((W.z+18.5)/34.,z.y/62.)).b),q0=mix(W.y,W.w,texture(h,vec2((W.w+15.5)/34.,z.y/62.)).b),k0=(x-l)/(q0-l),f0=1.-smoothstep(0.,6.,max(l-x,x-q0));
+  float r0=clamp((p.y-G.y)/G.w,0.,1.);vec4 W=texture(e,vec2(.25,r0)),V0=texture(e,vec2(.75,r0));float x=z.x-17.,l=mix(W.x,W.z,V0.x),q0=mix(W.y,W.w,V0.y),k0=(x-l)/(q0-l),f0=1.-smoothstep(0.,6.,max(l-x,x-q0));
   vec2 j=k0<0.?vec2(W.x-l,W.z-l)*f0:k0>1.?vec2(W.y-q0,W.w-q0)*f0:vec2(mix(W.x,W.y,k0),mix(W.z,W.w,k0))-x;j*=A.x*step(0.,z.y)*step(z.y,62.);
   vec2 u=clamp((p-d+vec2(j.x,0))/S.xy,.0006,.9994),u1=clamp((p-d+vec2(j.y,0))/S.xy,.0006,.9994);vec3 X=textureLod(a,u,S.z).rgb,Y=textureLod(b,u1,S.z).rgb;
   // a strand gives way when the comb has passed and its turn has come: whose turn it is, the light and dark of the strands say
@@ -91,7 +92,8 @@ void main(){
   const GW = 100, GH = 182, CW = 34 / GW, CH = 62 / GH, mk = new Float32Array(GW * GH), px = new Float32Array(GW * GH), pz = new Float32Array(GW * GH), hb = new Float32Array(GW * GH * 4), th = tex(0), HOME = [4.55, -12]; let live = 2, fill = 0, loose = 0, done = 0;
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, GW, GH, 0, gl.RGBA, gl.FLOAT, hb);
   const X = i => -17 + (i + .5) * CW, Z = j => 12 - (j + .5) * CH, wob = z => .35 * sin(z * 1.7) + .22 * sin(z * 4.1 + 1);
-  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) mk[j * GW + i] = max(ss(-4.4, -5.8, X(i) + wob(Z(j))), ss(HOME[1] - 5.8, HOME[1] - .4, Z(j) + .2 * sin(X(i) * 2.3)));      // as the picture shows it before the page is alive: the left side is done, the comb stands in the right one
+  // as the picture shows it before the page is alive: the left side is done, the comb stands in the right one, on a phone as high as the ears, or on a short screen all that is not combed would lie below the edge
+  const place = () => { HOME[1] = kind == 'm' ? -.5 : -12; if (comb.used) return; for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) mk[j * GW + i] = max(ss(-4.4, -5.8, X(i) - (kind == 'm') + wob(Z(j))), ss(HOME[1] - 5.8, HOME[1] - .4, Z(j) + .2 * sin(X(i) * 2.3))); comb.z = comb.Z = HOME[1]; live = 2; };
   // the row of teeth goes from (x0,z0) to (x1,z1): whatever lies in between has been combed
   const stroke = (x0, z0, x1, z1, paint) => {
     const dx = x1 - x0, dz = z1 - z0, l = hypot(dx, dz) || 1, am = cl(l * 1.6) * .75, zt = max(z0, z1), hi = zt > 2 ? 12 : zt + .4, lo = min(z0, z1) - 5.8;
@@ -102,11 +104,11 @@ void main(){
   const settle = dt => { if (!live && !fill && !loose) return; const k = exp(-dt / .38); let m = 0, s = 0, c = 0;
     if (fill) fill = min(1.4, fill + dt / .34); if (loose) loose = min(1.5, loose + dt / .75);
     for (let j = 0, n = 0; j < GH; j++) { const z = Z(j); for (let i = 0; i < GW; i++, n++) { px[n] *= k; pz[n] *= k; if (fill) mk[n] = max(mk[n], ss(-.12, .12, fill * 1.2 - (12 - z) / 62)); if (loose) { const v = ss(-.12, .12, loose * 1.2 - (z + 50) / 62 + .06 * sin(X(i) * .9)); mk[n] *= 1 - v; px[n] += .35 * dt * 60 * .05 * sin(z * .5 + loose * 9) * (1 - v); } m = max(m, abs(px[n]), abs(pz[n])); if (abs(X(i)) < 10 && z < 7 && z > -34) { s++; c += mk[n]; } hb[n * 4] = cl(px[n], -1, 1); hb[n * 4 + 1] = -cl(pz[n], -1, 1); hb[n * 4 + 2] = mk[n]; } }
-    done = c / s; if (fill >= 1.4) { fill = 0; mk.fill(1); done = 1; live = 2; } if (loose >= 1.5) { loose = 0; mk.fill(0); done = 0; live = 2; } if (m < .01 && !fill && !loose) live--; gl.bindTexture(gl.TEXTURE_2D, th); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GW, GH, gl.RGBA, gl.FLOAT, hb); go = 1; };
+    done = c / s; if (fill >= 1.4) { fill = 0; mk.fill(1); done = 1; live = 2; } if (loose >= 1.5) { loose = 0; mk.fill(0); done = 0; live = 2; } if (m < .01 && !fill && !loose) live--; gl.bindTexture(gl.TEXTURE_2D, th); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GW, GH, gl.RGBA, gl.FLOAT, hb); rims = ''; go = 1; };
 
   // ── the page: every picture stands so that its height fills the screen (where the screen is wider, the picture fades into the page at its sides); only the first one on a short phone stays as wide as on a long one, or the words would lie on the head
   const size = () => {
-    W = pin.clientWidth; H = pin.clientHeight; const k = W / H < .95 ? 'm' : 'd'; if (k != kind) { kind = k; K = KIND[k]; enter(); }
+    W = pin.clientWidth; H = pin.clientHeight; const k = W / H < .95 ? 'm' : 'd'; if (k != kind) { kind = k; K = KIND[k]; place(); enter(); }
     dpr = min(devicePixelRatio, phone ? 2.75 : 2, Math.sqrt((phone ? 2.9e6 : 5.6e6) / (W * H))) * soft; const w = round(W * dpr), h = round(H * dpr); if (cv.width != w || cv.height != h) { cv.width = w; cv.height = h; }
     const b = img.getBoundingClientRect(), a = pin.getBoundingClientRect(); first = [b.width / K.w, b.left - a.left, b.top - a.top]; words = caps.map(e => e.offsetTop); cap_ = -2; go = 1; };       // the first stop is where the style sheet puts the loading picture, so the hand-over cannot be seen
   const view = f => {
@@ -146,7 +148,9 @@ void main(){
   const all = () => { comb.used = 1; const P = [[5.2, 6, .45, 1], [5.4, -46, 1.35, 0], [-5.6, 6, .55, 1], [-5.2, -46, 1.35, 0], [0, 6, .5, 1], [0, -46, 1.25, 0], [...HOME, .8, 1]]; if (done > .9) { loose = .01; P.unshift([5.2, 6, .8, 1]); } run(P); };
 
   // ── one picture
-  const eb = tex(0); let rims = ''; const outline = (a, b) => { const o = new Float32Array(GH * 4); for (let j = 0; j < GH; j++) o.set([a[0][j], a[1][j], b[0][j], b[1][j]], j * 4); gl.bindTexture(gl.TEXTURE_2D, eb); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, 1, GH, 0, gl.RGBA, gl.FLOAT, o); };
+  const eb = tex(0), eo = new Float32Array(GH * 8); let rims = '';
+  // the sides are read 1.5 cm inside the combed hair and evened out over 3 cm up and down: row by row the outline would be a saw wherever the edge of what is combed runs along it
+  const outline = (a, b) => { const c = (j, x) => mk[j * GW + cl(round((x + 17) / CW - .5), 0, GW - 1)], l = even(b[0].map((x, j) => c(j, x + 1.5)), 9), r = even(b[1].map((x, j) => c(j, x - 1.5)), 9); for (let j = 0; j < GH; j++) eo.set([a[0][j], a[1][j], b[0][j], b[1][j], l[j], r[j]], j * 8); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, eb); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, 2, GH, 0, gl.RGBA, gl.FLOAT, eo); };
   const NO = tex(0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([222, 218, 226, 255]));
   const bind = (n, i, x) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x || NO); gl.uniform1i(U[n], i); };
   const draw = (m, A, B, k, [s, x, y] = view(fOf(fp)), h = cv.height, d = dpr) => {
