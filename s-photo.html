@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="no3d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@view-transition{navigation:auto}</style>
+<title>Halden Hair, haircuts and colour, photo version (fictional demo)</title>
+<meta name="description" content="Demo website for a fictional hair studio, the version with photographs: cuts, waves, curls and colour with sample prices and times, and a price list that adds up. Not a real business."><meta name="robots" content="noindex">
+<meta name="theme-color" content="#C3C8CF">
+<meta property="og:title" content="Halden Hair, haircuts and colour, photo version (fictional demo)"><meta property="og:description" content="Demo website for a fictional hair studio, the version with photographs: cuts, waves, curls and colour with sample prices and times, and a price list that adds up. Not a real business."><meta property="og:type" content="website"><meta property="og:url" content="https://pagani951221-tech.github.io/halden-en-demo/s-photo.html"><meta property="og:image" content="https://pagani951221-tech.github.io/halden-en-demo/ph/og.jpg">
+<link rel="preload" as="image" href="ph/herot-m.webp?v=1" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="ph/herow-d.webp?v=1" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="photo.css?v=1">
+<script src="photo.js?v=1" defer></script>
+</head>
+<body class="photo">
+<a class="skip" href="#list">Skip to the prices</a>
+<nav class="ver" aria-label="Versions of this demo"><span>Fictional demo, two versions</span><a href="https://pagani951221-tech.github.io/halden-en-demo/">3D</a><a href="s-photo.html" aria-current="page">Photos</a></nav>
+<header> <a class="brand" href="#top">Halden Hair <small>Fictional demo</small></a> <nav aria-label="Main"><a href="#list">Prices</a><a href="#visit">First visit</a><a class="go" href="#hours">Book</a></nav> </header>
+
+<main id="top">
+<form id="prices">
+<section class="pv show" style="--n:4" aria-label="Hair cut, waved, curled and coloured">
+  <div class="pw">
+    <div class="ps on" style="--k:#1D161C;--w:#B9BFC8"><picture><source media="(max-aspect-ratio:1/1)" srcset="ph/herot-m.webp?v=1"><img src="ph/herow-d.webp?v=1" alt="A woman turning her head so that her long hair flies" width="2240" height="1400" decoding="async" fetchpriority="high"></picture><h1 class="pt" style="--x:3cqw;--y:14cqh;--s:13.4cqw;--mx:4cqw;--my:max(64px,9.5cqh);--ms:min(20.6cqw,9.6cqh)"><span>Haircuts </span><span>and </span><span>colour</span></h1><picture class="cut"><source media="(max-aspect-ratio:1/1)" srcset="ph/herotcut-m.webp?v=1"><img src="ph/herowcut-d.webp?v=1" alt="" width="2240" height="1400" decoding="async"></picture></div>
+    <div class="ps sh" style="--w:#8a5a34"><picture><source media="(max-aspect-ratio:1/1)" srcset="ph/wash-m.webp?v=1"><img src="ph/wash-d.webp?v=1" alt="Wet hair being cut in a straight line with scissors" width="2240" height="1400" decoding="async" loading="lazy"></picture><h2 class="pt" style="--x:3cqw;--b:21cqh;--s:24cqw;--mx:4cqw;--mb:196px;--ms:48cqw">Cut</h2><p class="pt s" style="--x:3.6cqw;--b:8cqh;--mx:5cqw;--mb:128px"><span><b>$68</b>, 1 h for medium hair.</span><span>With a talk, a wash and a blow-dry.</span></p></div>
+    <div class="ps lt" style="--k:#1D161C;--w:#c4c1bc;--mk:#fff"><picture><source media="(max-aspect-ratio:1/1)" srcset="ph/side-m.webp?v=1"><img src="ph/side-d.webp?v=1" alt="Long brown hair falling in soft waves" width="2240" height="1400" decoding="async" loading="lazy"></picture><h2 class="pt" style="--x:3cqw;--b:21cqh;--s:18cqw;--mx:4cqw;--mb:196px;--ms:31cqw">Waves</h2><p class="pt s" style="--x:3.6cqw;--b:8cqh;--mx:5cqw;--mb:128px"><span><b>$45</b>, 45 min.</span><span>A wash and blow-dry, no cut needed.</span></p></div>
+    <div class="ps sh" style="--w:#7a6a58"><picture><source media="(max-aspect-ratio:1/1)" srcset="ph/curls-m.webp?v=1"><img src="ph/curls-d.webp?v=1" alt="Dark hair in tight curls, seen from behind" width="2240" height="1400" decoding="async" loading="lazy"></picture><h2 class="pt" style="--x:3cqw;--b:21cqh;--s:21cqw;--mx:4cqw;--mb:196px;--ms:37cqw">Curls</h2><p class="pt s" style="--x:3.6cqw;--b:8cqh;--mx:5cqw;--mb:128px"><span><b>$15</b> on top of a blow-dry, 20 min.</span><span>Made with a curling iron.</span></p></div>
+    <div class="ps sh" style="--w:#6d5a4c"><picture><source media="(max-aspect-ratio:1/1)" srcset="ph/gold-m.webp?v=1"><img src="ph/gold-d.webp?v=1" alt="Two people with long, coloured waves, seen from behind" width="2240" height="1400" decoding="async" loading="lazy"></picture><h2 class="pt" style="--x:3cqw;--b:21cqh;--s:18cqw;--mx:4cqw;--mb:226px;--ms:29cqw">Colour</h2><p class="pt s" style="--x:3.6cqw;--b:8cqh;--mx:5cqw;--mb:128px"><span><b>$210</b>, 2 h 45 min.</span><span>Hand-painted balayage grows out without a line.</span></p></div>
+  </div>
+  <div class="pb"><div class="pn locks" role="group" aria-label="Pictures">
+    <button type="button" data-go="0" aria-label="Haircuts and colour"><i><img src="ph/strands-t.webp?v=1" alt="" width="88" height="88" decoding="async"></i></button><button type="button" data-go="1" aria-label="Cut"><i><img src="ph/wash-t.webp?v=1" alt="" width="88" height="88" decoding="async"></i></button><button type="button" data-go="2" aria-label="Waves"><i><img src="ph/side-t.webp?v=1" alt="" width="88" height="88" decoding="async"></i></button><button type="button" data-go="3" aria-label="Curls"><i><img src="ph/curls-t.webp?v=1" alt="" width="88" height="88" decoding="async"></i></button><button type="button" data-go="4" aria-label="Colour"><i><img src="ph/gold-t.webp?v=1" alt="" width="88" height="88" decoding="async"></i></button>
+  </div></div>
+</section>
+
+<section class="mine wrap">
+  <div><h2>Your hair</h2>
+  <div class="pickers">
+          <fieldset id="len"><legend>Length</legend><label><input type="radio" name="len" value="0"><span>Short</span></label><label><input type="radio" name="len" value="1" checked><span>Medium</span></label><label><input type="radio" name="len" value="2"><span>Long</span></label></fieldset>
+          <fieldset id="bend"><legend>Dried</legend><label><input type="radio" name="bend" value="0"><span>Straight</span></label><label><input type="radio" name="bend" value="1" checked><span>Waves</span></label><label><input type="radio" name="bend" value="2"><span>Curls</span></label></fieldset>
+          <fieldset id="col"><legend>Colour</legend><label><input type="radio" name="col" value=""><span>None</span></label><label><input type="radio" name="col" value="roots"><span>Roots</span></label><label><input type="radio" name="col" value="all"><span>All over</span></label><label><input type="radio" name="col" value="half"><span>Half highlights</span></label><label><input type="radio" name="col" value="full"><span>Full highlights</span></label><label><input type="radio" name="col" value="balayage" checked><span>Balayage</span></label><label><input type="radio" name="col" value="gloss"><span>Gloss</span></label></fieldset>
+          <div class="sum"></div></div></div>
+  <figure><img src="ph/bob-760.webp?v=1" alt="A straight auburn bob, seen from behind" width="760" height="900" loading="lazy" decoding="async"><img src="ph/long-760.webp?v=1" alt="Long hair with soft waves" width="760" height="900" loading="lazy" decoding="async"><img src="ph/curls-760.webp?v=1" alt="Dark, tight curls" width="760" height="900" loading="lazy" decoding="async"></figure>
+</section>
+<section id="list" class="wrap">
+    <h2>Prices</h2>
+    <details>
+      <summary>All 15 services</summary>
+      <p class="note">Short is above the ears, medium to the shoulders, long past the shoulders.</p>
+      <div class="rows" id="rows"></div>
+      <div class="sum" aria-live="polite"></div>
+    </details>
+  </section>
+</form>
+<section id="visit" class="visit">
+  <img src="img/consult.jpg" alt="Stylist drying a client’s hair in a bright salon" width="1100" height="1650" loading="lazy">
+  <div>
+    <h2>First visit</h2>
+    <p>Come with dry hair, worn the way you normally wear it. Bring a photo if you have one.</p>
+    <p>A new colour needs a five-minute skin test two days ahead.</p>
+    <p>Not happy at home? Ring within ten days and we put it right for nothing.</p>
+    <div id="hours">
+      <h2>Opening hours</h2>
+      <ul>
+        <li data-d="2,3,4,5"><span>Tuesday to Friday</span> 10 am to 7 pm</li>
+        <li data-d="6"><span>Saturday</span> 9 am to 5 pm</li>
+        <li data-d="0,1"><span>Sunday and Monday</span> closed</li>
+      </ul>
+      <p>Book by phone on (555) 010-0172, a sample number, or at the desk. 48 Sample Street, Halden is a made-up address.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"> <p><strong>Halden Hair Studio is a fictional demo, not a real business.</strong> The name, address, phone number, hours, services and prices are samples. The photographs come from <a href="https://unsplash.com">Unsplash</a> and show other salons’ work, credits in <a href="CREDITS.txt">CREDITS.txt</a>. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p> </footer>
+</body>
+</html>
