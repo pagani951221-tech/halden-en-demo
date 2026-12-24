@@ -1,1 +1,17 @@
+# only what the page loads is in this repository
+src/
 shots/
+finder.js
+img/curl.jpg
+img/cut.jpg
+img/finish.jpg
+img/hero.jpg
+img/m-consult.jpg
+img/m-curl.jpg
+img/m-cut.jpg
+img/m-finish.jpg
+img/m-hero.jpg
+img/m-mono.jpg
+img/m-wash.jpg
+img/mono.jpg
+img/wash.jpg

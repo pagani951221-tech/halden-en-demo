@@ -1,15 +1,8 @@
 Halden Hair Studio: fictional demo
 
-Photos: Unsplash License (free for commercial use, no attribution required; credited anyway)
-https://unsplash.com/license
-Downloaded 2026-12-21. All are free (non-Unsplash+) photos. No AI-generated images.
+The hair, comb, scissors, brushes and cape are a 3D scene made for this page with Blender. The film (film/) and the *.webp pictures are rendered from that scene. No AI-generated images.
+Smooth scrolling: Lenis (MIT licence, https://github.com/darkroomengineering/lenis)
 
-hero.jpg    / @viniciusamano    / https://unsplash.com/photos/VFZF_pzTVBA
-consult.jpg / @unsplashbydan    / https://unsplash.com/photos/PnDr2j28gXA
-wash.jpg    / @ferhadd          / https://unsplash.com/photos/V2HDOQTJh3o
-cut.jpg     / @salaheregouane   / https://unsplash.com/photos/MRCdF3qUbp0
-finish.jpg  / @jennaoslin       / https://unsplash.com/photos/MmDO1-ezCE4
-curl.jpg    / @bayleejadegramling / https://unsplash.com/photos/MMz03PyCOZg
-mono.jpg    / @armedshutter     / https://unsplash.com/photos/UqT55tGBqzI
+Photo img/consult.jpg: @unsplashbydan, https://unsplash.com/photos/PnDr2j28gXA, Unsplash License (https://unsplash.com/license), downloaded 2026-12-21
 
 Fonts: Red Hat Display, Red Hat Text (SIL Open Font License, via Google Fonts)

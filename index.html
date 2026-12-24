@@ -1,108 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no3d">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.remove("no3d")</script>
+<noscript><style>.caps .c6,#list{display:none}</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Halden Hair Studio | Haircuts and colour, full price list (fictional demo)</title>
-<meta name="description" content="Demo website for a fictional hair studio: haircuts and colour, a full sample price list with times for short, medium and long hair, and opening hours. Not a real business.">
+<title>Halden Hair Studio, haircuts and colour (fictional demo)</title>
+<meta name="description" content="Demo website for a fictional hair studio: comb the hair, watch it cut, waved and coloured, then choose your length and see a sample price and time. Not a real business.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#9E9D91">
+<meta name="theme-color" content="#DEDAE2">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<script>setTimeout(()=>{const f=document.getElementById('gf');if(f&&!f.sheet){const n=f.cloneNode();n.media='print';n.onload=()=>n.media='all';f.replaceWith(n)}},1200)</script><link id="gf" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<main id="main">
-  <div class="cover">
-    <picture>
-      <source media="(max-width:640px)" srcset="img/m-hero.jpg" width="1080" height="1211">
-      <img src="img/hero.jpg" alt="Woman in a dark coat throwing her long brown hair back against a pale wall" width="1400" height="2100" fetchpriority="high">
-    </picture>
-  </div>
-  <header class="title">
-    <h1>Haircuts <br class="phone">and colour</h1>
-    <div class="facts">
-      <p><strong>Halden Hair Studio</strong><br>Fictional demo</p>
-      <p>48 Sample Street, Halden<br><span id="open-now">Open Tuesday to Saturday</span></p>
-      <nav aria-label="Main">
-        <a href="#prices">Prices</a>
-        <a href="#photos">Photos</a>
-        <a href="#visit">Hours and first visit</a>
-      </nav>
-    </div>
-  </header>
+<a class="skip" href="#list">Skip to prices</a>
+<header>
+  <a class="brand" href="#top">Halden Hair <small>Fictional demo</small></a>
+  <nav aria-label="Main"><a href="#list">Prices</a><a href="#visit">First visit</a><a class="go" href="#hours">Book</a></nav>
+</header>
 
-  <form class="prices" id="prices">
-    <div class="side">
-      <h2>Prices and times</h2>
-      <p>Choose your hair length, then tick what you would like done. All prices are samples.</p>
-      <p class="phone">Short is above the ears, medium to the shoulders, long past the shoulders.</p>
-      <fieldset id="len">
-        <legend class="sr">Hair length</legend>
-        <label><input type="radio" name="len" value="0"><span>Short <small>above the ears</small></span></label>
-        <label><input type="radio" name="len" value="1" checked><span>Medium <small>to the shoulders</small></span></label>
-        <label><input type="radio" name="len" value="2"><span>Long <small>past the shoulders</small></span></label>
-      </fieldset>
-      <div class="sum" id="sum" aria-live="polite"></div>
-    </div>
-    <div class="list" id="list"></div>
-  </form>
-
-  <section class="photos" id="photos">
-    <h2>Photos</h2>
-    <p>Stock photos, holding the place of the studio’s own work. Choose one to see it whole.</p>
-    <div class="sheet">
-      <button type="button" class="s1" aria-label="See the whole photo: hair blowing across a woman’s face, black and white"><picture><source media="(max-width:640px)" srcset="img/m-mono.jpg" width="700" height="916"><img src="img/mono.jpg" alt="" width="1100" height="1714" loading="lazy"></picture></button>
-      <button type="button" class="s2" aria-label="See the whole photo: long brown hair being curled with an iron"><picture><source media="(max-width:640px)" srcset="img/m-curl.jpg" width="520" height="769"><img src="img/curl.jpg" alt="" width="1100" height="1957" loading="lazy"></picture></button>
-      <button type="button" class="s3" aria-label="See the whole photo: clippers cutting short dark hair above the ear"><picture><source media="(max-width:640px)" srcset="img/m-cut.jpg" width="440" height="480"><img src="img/cut.jpg" alt="" width="1100" height="1650" loading="lazy"></picture></button>
-      <button type="button" class="s4" aria-label="See the whole photo: long blonde hair on a round brush"><picture><source media="(max-width:640px)" srcset="img/m-finish.jpg" width="440" height="539"><img src="img/finish.jpg" alt="" width="1100" height="1650" loading="lazy"></picture></button>
-      <button type="button" class="s5" aria-label="See the whole photo: wet hair clipped up and cut straight with scissors"><picture><source media="(max-width:640px)" srcset="img/m-wash.jpg" width="440" height="486"><img src="img/wash.jpg" alt="" width="1100" height="1375" loading="lazy"></picture></button>
-      <button type="button" class="s6" aria-label="See the whole photo: stylist working behind a client in a bright salon"><picture><source media="(max-width:640px)" srcset="img/m-consult.jpg" width="1080" height="746"><img src="img/consult.jpg" alt="" width="1100" height="1650" loading="lazy"></picture></button>
+<form id="prices">
+<main id="top">
+  <section class="show" aria-label="The same hair cut, waved, curled and coloured">
+    <div class="pin">
+      <picture class="still"><source media="(max-aspect-ratio:95/100)" srcset="img/s0-m.webp?v=13" width="1312" height="2216"><img src="img/s0.webp?v=13" alt="" width="2112" height="1000" fetchpriority="high"></picture>
+      <canvas id="hair" role="img" aria-label="Long chestnut hair seen from behind. As you scroll it is cut in a straight line, layered, waved, curled and coloured."></canvas>
+      <ol class="caps">
+        <li class="c0 on"><h1>Haircuts and colour</h1><div><p>A hair studio in Halden, open Tuesday to Saturday.</p><button type="button" id="comb">Comb it for me</button></div></li>
+        <li class="c1"><h2>Cut</h2><div><p>With a ten-minute talk, a wash and a blow-dry.</p><p class="cost"><b>$68</b> 1 h, medium hair</p></div></li>
+        <li class="c2"><h2>Layers</h2><div><p>Same price as a straight cut.</p><p class="cost"><b>$68</b> 1 h</p></div></li>
+        <li class="c3"><h2>Waves</h2><div><p>A wash and blow-dry, no cut needed.</p><p class="cost"><b>$45</b> 45 min</p></div></li>
+        <li class="c4"><h2>Curls</h2><div><p>Made with a curling iron, after the blow-dry.</p><p class="cost"><b>$15</b> on top, 20 min</p></div></li>
+        <li class="c5"><h2>Colour</h2><div><p>Hand-painted balayage grows out without a line.</p><p class="cost"><b>$210</b> 2 h 45 min</p></div></li>
+        <li class="c6"><h2>Your hair</h2><div class="pickers">
+          <fieldset id="len"><legend>Length</legend><label><input type="radio" name="len" value="0"><span>Short</span></label><label><input type="radio" name="len" value="1" checked><span>Medium</span></label><label><input type="radio" name="len" value="2"><span>Long</span></label></fieldset>
+          <fieldset id="bend"><legend>Dried</legend><label><input type="radio" name="bend" value="0"><span>Straight</span></label><label><input type="radio" name="bend" value="1" checked><span>Waves</span></label><label><input type="radio" name="bend" value="2"><span>Curls</span></label></fieldset>
+          <fieldset id="col"><legend>Colour</legend><label><input type="radio" name="col" value=""><span>None</span></label><label><input type="radio" name="col" value="roots"><span>Roots</span></label><label><input type="radio" name="col" value="all"><span>All over</span></label><label><input type="radio" name="col" value="half"><span>Half highlights</span></label><label><input type="radio" name="col" value="full"><span>Full highlights</span></label><label><input type="radio" name="col" value="balayage" checked><span>Balayage</span></label><label><input type="radio" name="col" value="gloss"><span>Gloss</span></label></fieldset>
+          <div class="sum"></div>
+        </div></li>
+      </ol>
     </div>
   </section>
 
-  <section class="visit" id="visit">
-    <h2>Your first visit</h2>
-    <div>
-      <p>Come with your hair dry and the way you normally wear it, so we can see how it falls. Bring a photo if you have one. A photo of a cut you hated is just as useful.</p>
-      <p>We talk for ten minutes before washing anything. If you want a colour we have not used on you before, we need to test a little on your skin two days ahead. It takes five minutes and you can drop in for it.</p>
-      <p>If you are not happy when you get home, ring within ten days and we will put it right for nothing.</p>
-    </div>
-    <h2>Opening hours</h2>
-    <div>
-      <ul class="hours">
-        <li data-d="2,3,4,5">Tuesday to Friday, 10 am to 7 pm</li>
-        <li data-d="6">Saturday, 9 am to 5 pm</li>
-        <li data-d="0,1">Sunday and Monday, closed</li>
+  <section id="list" class="wrap">
+    <h2>Prices</h2>
+    <details>
+      <summary>All 15 services</summary>
+      <p class="note">Short is above the ears, medium to the shoulders, long past the shoulders.</p>
+      <div class="rows" id="rows"></div>
+      <div class="sum" aria-live="polite"></div>
+    </details>
+  </section>
+</main>
+</form>
+
+<section id="visit" class="visit">
+  <img src="img/consult.jpg" alt="Stylist drying a client’s hair in a bright salon" width="1100" height="1650" loading="lazy">
+  <div>
+    <h2>First visit</h2>
+    <p>Come with dry hair, worn the way you normally wear it. Bring a photo if you have one.</p>
+    <p>A new colour needs a five-minute skin test two days ahead.</p>
+    <p>Not happy at home? Ring within ten days and we put it right for nothing.</p>
+    <div id="hours">
+      <h2>Opening hours</h2>
+      <ul>
+        <li data-d="2,3,4,5"><span>Tuesday to Friday</span> 10 am to 7 pm</li>
+        <li data-d="6"><span>Saturday</span> 9 am to 5 pm</li>
+        <li data-d="0,1"><span>Sunday and Monday</span> closed</li>
       </ul>
       <p>Book by phone on (555) 010-0172, a sample number, or at the desk. 48 Sample Street, Halden is a made-up address.</p>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
-<footer>
-  <p><strong>Halden Hair Studio is a fictional demo, not a real business.</strong> The name, address, phone number, hours, services and prices are samples.</p>
-  <p>Photos from <a href="https://unsplash.com">Unsplash</a>, listed in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
+<footer class="wrap">
+  <p><strong>Halden Hair Studio is a fictional demo, not a real business.</strong> The name, address, phone number, hours, services and prices are samples. Photo from <a href="https://unsplash.com">Unsplash</a>, listed in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
 </footer>
-
-<div class="tray" id="tray" inert>
-  <button class="tray-top" type="button" aria-expanded="false" aria-controls="tray-more"><span aria-live="polite"><b id="tray-min"></b> <span id="tray-n"></span> <b id="tray-sum"></b></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
-  <div id="tray-more"></div>
-</div>
-
-<dialog id="look" aria-label="Photos">
-  <div class="track" tabindex="0"></div>
-  <p class="cap" aria-live="polite"></p>
-  <button type="button">Close</button>
-</dialog>
-
-<dialog id="big" aria-label="Whole photo">
-  <img alt="">
-  <button type="button">Close</button>
-</dialog>
-<script src="finder.js?v=3" defer></script>
+<script src="lenis.min.js" defer></script>
+<script src="smooth.js" defer></script>
+<script src="scene.js?v=13" defer></script>
+<script src="prices.js?v=12" defer></script>
 </body>
 </html>
