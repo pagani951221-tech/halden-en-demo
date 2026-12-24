@@ -169,7 +169,7 @@ footer p{max-width:58em}
 .no3d .caps>li{position:relative;inset:auto;width:auto;opacity:1;visibility:visible;display:block;padding:0 var(--pad) 52px}
 .no3d .caps>li>*{transform:none}
 .no3d .caps>li::before{content:"";display:block;margin:0 calc(var(--pad)*-1) 20px;aspect-ratio:16/10;background:center/cover var(--im)}
-.no3d .c0{--im:url(img/s0.webp?v=14)}.no3d .c1{--im:url(img/s1.webp?v=14)}.no3d .c2{--im:url(img/s2.webp?v=14)}.no3d .c3{--im:url(img/s3.webp?v=14)}.no3d .c4{--im:url(img/s4.webp?v=14)}.no3d .c5{--im:url(img/s5.webp?v=14)}.no3d .c6{--im:url(img/s6.webp?v=14)}
+.no3d .c0{--im:url(img/s0.webp?v=15)}.no3d .c1{--im:url(img/s1.webp?v=15)}.no3d .c2{--im:url(img/s2.webp?v=15)}.no3d .c3{--im:url(img/s3.webp?v=15)}.no3d .c4{--im:url(img/s4.webp?v=15)}.no3d .c5{--im:url(img/s5.webp?v=15)}.no3d .c6{--im:url(img/s6.webp?v=15)}
 .no3d .caps h2{margin-bottom:.12em}
 @media(min-aspect-ratio:95/100){
   .no3d .caps>li{min-height:62.5vw;background:linear-gradient(to top,var(--bg),transparent 20%),center/cover var(--im);padding:max(12.5vh,86px) var(--pad) 40px}
@@ -178,9 +178,9 @@ footer p{max-width:58em}
   .no3d .caps .c6{padding:60px 57.8vw 40px var(--pad)}
 }
 @media(max-aspect-ratio:95/100){
-  .no3d .caps .c0{--im:url(img/s0-m.webp?v=14);aspect-ratio:1/2;background:top/cover var(--im);padding-top:64px}
+  .no3d .caps .c0{--im:url(img/s0-m.webp?v=15);aspect-ratio:1/2;background:top/cover var(--im);padding-top:64px}
   .no3d .caps .c0::before{display:none}
   .no3d .caps>li::before{aspect-ratio:39/47;background:top/cover var(--im);-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
-  .no3d .c1{--im:url(img/s1-m.webp?v=14)}.no3d .c2{--im:url(img/s2-m.webp?v=14)}.no3d .c3{--im:url(img/s3-m.webp?v=14)}.no3d .c4{--im:url(img/s4-m.webp?v=14)}.no3d .c5{--im:url(img/s5-m.webp?v=14)}.no3d .c6{--im:url(img/s6-m.webp?v=14)}
+  .no3d .c1{--im:url(img/s1-m.webp?v=15)}.no3d .c2{--im:url(img/s2-m.webp?v=15)}.no3d .c3{--im:url(img/s3-m.webp?v=15)}.no3d .c4{--im:url(img/s4-m.webp?v=15)}.no3d .c5{--im:url(img/s5-m.webp?v=15)}.no3d .c6{--im:url(img/s6-m.webp?v=15)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

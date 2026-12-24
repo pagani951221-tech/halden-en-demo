@@ -4,7 +4,7 @@
 (() => {
   const R = document.documentElement, q = s => document.querySelector(s), { min, max, abs, sin, cos, exp, hypot, log2, sign, round, PI } = Math;
   const cl = (x, a = 0, b = 1) => min(b, max(a, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, lp = (a, b, t) => a + (b - a) * t;
-  const cv = q('#hair'), sec = q('.show'), pin = q('.pin'), img = q('.still img'), caps = [...document.querySelectorAll('.caps>li')], VER = '?v=14';
+  const cv = q('#hair'), sec = q('.show'), pin = q('.pin'), img = q('.still img'), caps = [...document.querySelectorAll('.caps>li')], VER = '?v=15';
   // the head somebody chose under "Your hair"; medium, waves, balayage is the last picture of the film
   const pick = { len: 1, bend: 1, col: 'balayage' }, head = k => `${pick.len}${pick.bend}${pick.col}` == '11balayage' ? `img/s6${k == 'm' ? '-m' : ''}.webp` : `your/${k}/${pick.len}${pick.bend}${pick.col || 'none'}.webp`;
   const still = () => { R.classList.add('no3d'); window.HAIR = { set(o) { Object.assign(pick, o); q('.c6').style.setProperty('--im', `url(${head(innerWidth / innerHeight < .95 ? 'm' : 'd')}${VER})`); } }; };
@@ -45,6 +45,7 @@
   // ── the one shader
   const FS = `#version 300 es
 precision highp float;precision highp sampler2D;
+uniform sampler2D f;uniform float w;   // how far the parts of the picture move from a to b
 uniform sampler2D a,b,s,n,c,h,e;   // two pictures; a sharp one and the one that follows it; the comb; where it has been; how wide the hair is in every row, slept on and combed, and beside it how far either side is combed
 uniform vec4 V;                  // px a point, the corner of the window in px, height of the canvas
 uniform vec4 S;                  // the window in points; level of detail, as seen and blurred
@@ -80,9 +81,13 @@ vec3 combed(vec2 p){
     vec4 m=comb(p,vec2(0),D)*(1.-.94*over*hr);g=g*(1.-m.a)+m.rgb;
     k/=A.x;float hs=0.;for(int i=0;i<6;i++){float z0=float(i);hs=max(hs,smoothstep(.04,.012,abs(k.x-(-6.3+2.45*z0+.9*sin(z0*4.7))-.16*sin(k.y*1.4+z0*2.)))*(.45+.4*fract(z0*.37)));}g=mix(g,vec3(.70,.53,.37),hs*smoothstep(-1.75,-1.2,k.y)*smoothstep(1.3,.2,k.y)*hr*(1.-E.w));}
   return g;}
+// two neighbours of the film: f says how far every part of a moves until b (w: how much a full byte is, 0 = not known). Both are pushed towards each other before one is laid over the other, or a slow scroll shows everything twice
+vec2 way(vec2 u){vec4 q=texture(f,u);return((q.rb*256.+q.ga)*(2./257.)-1.)*w;}
+vec2 edge(vec2 p){return 1.-smoothstep(.42,.5,abs(p-.5));}
+vec3 film(vec2 u,float t){float j=smoothstep(.14,.86,t),i=1.-j;vec2 p=u,q=u;if(w>0.){vec2 m=way(u);m=way(u+m*(.5-t));p=u-m*t;q=u+m*(1.-t);vec2 e=edge(p),g=edge(q);float x=e.x*e.y*i,y=g.x*g.y*j;if(x+y>1e-4){i=x;j=y;}}return(texture(a,p).rgb*i+texture(b,q).rgb*j)/(i+j);}
 void main(){
   vec2 p=vec2(gl_FragCoord.x-V.y,V.w-gl_FragCoord.y-V.z)/V.x,u=clamp(p/S.xy,.0006,.9994);vec3 g;
-  if(P.x>.5)g=combed(p);else g=mix(texture(a,u).rgb,texture(b,u).rgb,P.y);
+  if(P.x>.5)g=combed(p);else g=film(u,P.y);
   if(P.z>0.){vec3 x=textureLod(s,u,S.z).rgb;if(P.w>0.){vec3 y=textureLod(n,u,S.z).rgb;float e=clamp(.5+2.2*(lu(y)-lu(x)),0.,1.),k=p.y/S.y;x=mix(x,y,smoothstep(-.10,.10,P.w*1.32-.12-k-.10*(no(vec2(p.x*.22,2.))-.5)+.05*(e-.5)));}g=mix(g,x,P.z);}
   float m=B>0.?smoothstep(0.,B,min(p.x,S.x-p.x)):1.,q=clamp((Y.x-gl_FragCoord.y)/(Y.x-Y.y),0.,1.)*Y.z,l=m+q-m*q;o=vec4(g*m*(1.-q)+(vec3(222,218,226)/255.+Y.w)*q+(ha(gl_FragCoord.xy)-.5)/127.*l,l);}`;   // a grain of one step, or the pale ground shows stripes
   const pr = gl.createProgram(), U = {}; for (const [k, s] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o); } gl.linkProgram(pr);
@@ -120,6 +125,15 @@ void main(){
   const ground = f => { const i = max(1, min(5, f | 0)), g = i => words[i] + (i < 6 ? 2 : 60); return lp(g(i), g(i + 1), ss(0, .9, f - i)); };
 
   // ── the film: H.264 pictures one behind the other, decoded where the scroll stands (from craig-wills-upholstery/src/film5.js)
+  // how far the parts of the pictures move (film/<d|m>-flow.bin, _shared/3d/flow.py): for every pair a plane and what is left over it on a coarse grid -> one small picture, two bytes for x and two for y
+  const ways = tex(0); let push = 0;
+  const flow = async url => {
+    const r = await fetch(url, { priority: 'low' }); if (!r.ok) throw r.status; const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), [X, Y, N] = new Uint16Array(b, 0, 3), P = new Float32Array(b, 8, N * 7), D = new Int8Array(b, 8 + N * 28), v = new Float32Array(X * Y * 2), o = new Uint8Array(X * Y * 4); let at = -1, was = 0;
+    return n => {
+      if (n == at) return was; at = n; const p = P.subarray(n * 7, n * 7 + 7); if (!p[0]) return was = 0; let m = 1e-6, j = n * 2 * X * Y;
+      for (let k = 0; k < 2; k++) for (let y = 0, c = 0; y < Y; y++) for (let x = 0, s = c; x < X; x++) { s = (s + D[j++]) << 24 >> 24; if (!x) c = s; m = max(m, abs(v[(y * X + x) * 2 + k] = s / 127 * p[0] + p[1 + 3 * k] + p[2 + 3 * k] * ((x + .5) / X - .5) + p[3 + 3 * k] * ((y + .5) / Y - .5))); }
+      for (let i = 0; i < v.length; i++) { const q = round((v[i] / m + 1) * 32767.5); o[i * 2] = q >> 8; o[i * 2 + 1] = q & 255; }
+      gl.bindTexture(gl.TEXTURE_2D, ways); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, X, Y, 0, gl.RGBA, gl.UNSIGNED_BYTE, o); return was = m; }; };
   const LAST = 224, idx = f => f < 5 ? f * 40 : 200 + (f - 5) * 24, fOf = n => n < 200 ? n / 40 : 5 + (n - 200) / 24, file = {}, pool = [], cache = new Map, back = new Set; let F = null, dec = null, last = -9, fp = 0, dir = 1, shown = [-1, -1], dead = 0, held = 0;
   const keep = (n, v) => { let x; if (cache.size < F.pool) x = pool.pop() || tex(0); else { let w = -1, far = -1; for (const k of cache.keys()) { if (k == shown[0] || k == shown[1]) continue; const d = abs(k - fp) + ((k - fp) * dir < 0 ? 2 : 0); if (d > far) { far = d; w = k; } } if (far <= abs(n - fp)) return; x = cache.get(w); cache.delete(w); } gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); cache.set(n, x); go = 1; };
   const open = () => { dec = new VideoDecoder({ output(v) { const n = round(v.timestamp / 1e3); back.delete(n); if (!cache.has(n)) keep(n, v); v.close(); }, error(e) { console.warn('film', e); dec = null; if (++dead < 4 && F) open(); } }); dec.configure({ codec: F.codec, codedWidth: F.w, codedHeight: F.h, optimizeForLatency: true }); last = -9; back.clear(); };
@@ -129,7 +143,7 @@ void main(){
     try {
       const r = await fetch(`film/${k}.bin` + VER); if (!r.ok) throw r.status; const rd = r.body.getReader(); let b = new Uint8Array(+r.headers.get('content-length') || 9e6), n = 0, h = null;
       for (; ;) { const { done: end, value } = await rd.read(); if (end) break; if (n + value.length > b.length) { const c = new Uint8Array((n + value.length) * 1.5 | 0); c.set(b); b = c; } b.set(value, n); n += value.length;
-        if (!h && n > 4) { const m = new Uint32Array(b.buffer, 0, 1)[0]; if (n >= 4 + m) { h = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + m))); let o = 4 + m; h.at = [o]; for (const s of h.size) h.at.push(o += s); h.pool = 2 * h.g + 1; if (!(await VideoDecoder.isConfigSupported({ codec: h.codec, codedWidth: h.w, codedHeight: h.h })).supported) return rd.cancel(); file[k] = h; } }
+        if (!h && n > 4) { const m = new Uint32Array(b.buffer, 0, 1)[0]; if (n >= 4 + m) { h = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + m))); let o = 4 + m; h.at = [o]; for (const s of h.size) h.at.push(o += s); h.pool = 2 * h.g + 1; if (!(await VideoDecoder.isConfigSupported({ codec: h.codec, codedWidth: h.w, codedHeight: h.h })).supported) return rd.cancel(); file[k] = h; flow(`film/${k}-flow.bin` + VER).then(f => { h.flow = f; go = 1; }, e => console.warn('flow', e)); } }
         if (h) { h.buf = b; h.got = n; go = 1; } }
     } catch (e) { console.warn('film', e); file[k] = undefined; } };
   const reel = () => { const f = file[kind] || null; if (F == f && (dec || !f)) return; try { dec?.close(); } catch { } dec = null; for (const x of cache.values()) pool.push(x); cache.clear(); shown = [-1, -1]; F = f; if (F) open(); };
@@ -141,7 +155,7 @@ void main(){
 
   // ── scroll: every stop has a stretch where nothing moves
   const goal = () => { const r = cl(-sec.getBoundingClientRect().top / (sec.offsetHeight - H)) * 6.4, i = min(5, r | 0); return min(6, i + cl((r - i - (i ? .15 : 0)) / (i ? .7 : .85))); };
-  const IN = [0, .40, .30, .40, .40, .40, .30], OUT = [.25, .30, .30, .30, .25, .35, 1]; let at = null, cap_ = -2, t = 0, seen = true, last_ = 0, slow = 0, rest = 0, held_ = null;
+  const IN = [0, .40, .30, .40, .40, .40, .30], OUT = [.25, .30, .30, .30, .25, .35, 1]; let at = null, cap_ = -2, t = 0, seen = true, last_ = 0, slow = 0, rest = 0, off = 0, from = 0, held_ = null;
   const comb = { x: HOME[0], z: HOME[1], X: HOME[0], Z: HOME[1], a: 0, on: 1, up: 0, down: 0, idle: 9, own: 1, path: null, hint: 1.6, used: 0, air: 0 };
   // down through the hair, up in the air, down again: right, left, middle. Each part: where to, how long, in the hair or lifted
   const run = P => { comb.path = P.map(p => [...p]); comb.t = 0; comb.f = [comb.X, comb.Z, comb.up]; comb.own = 1; };
@@ -155,7 +169,7 @@ void main(){
   const bind = (n, i, x) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x || NO); gl.uniform1i(U[n], i); };
   const draw = (m, A, B, k, [s, x, y] = view(fOf(fp)), h = cv.height, d = dpr) => {
     const p = s * d, g = T.get(sharp), n = T.get(next), c = T.get(`img/comb-${kind}.webp`), a = T.get(m ? `img/a-${kind}.webp` : g?.x ? sharp : ''), lod = a?.w ? log2(a.w / K.w / p) : 0; gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(pr); bind('a', 0, A); bind('b', 1, B); bind('s', 2, g?.x); bind('n', 3, n?.x); bind('c', 4, c?.x); bind('h', 5, th); if (m && rims != kind) { rims = kind; outline(a.edge, T.get(`img/b-${kind}.webp`).edge); } bind('e', 6, eb); gl.activeTexture(gl.TEXTURE0);
-    gl.uniform4f(U.V, p, x * d, y * d, h); gl.uniform1f(U.B, min(70, 6 * max(0, x, cv.width / d - x - K.w * s)) / s); gl.uniform4f(U.S, K.w, K.h, max(0, lod - .25), a?.w ? log2(a.w / K.w * 3.2) : 3); gl.uniform4f(U.P, m ? 1 : 0, k, g?.x ? ks : 0, n?.x ? wipe : 0);
+    gl.uniform4f(U.V, p, x * d, y * d, h); gl.uniform1f(U.B, min(70, 6 * max(0, x, cv.width / d - x - K.w * s)) / s); gl.uniform4f(U.S, K.w, K.h, max(0, lod - .25), a?.w ? log2(a.w / K.w * 3.2) : 3); bind('f', 7, ways); gl.activeTexture(gl.TEXTURE0); gl.uniform1f(U.w, m ? 0 : push); gl.uniform4f(U.P, m ? 1 : 0, k, g?.x ? ks : 0, n?.x ? wipe : 0);
     const f = fOf(fp), M = kind == 'm', q = M ? ground(f) : H; gl.uniform4f(U.Y, h - (q - (M ? .09 : .2) * H) * d, h - q * d, m ? 0 : M ? ss(.52, .72, f) : ss(5.5, 5.95, f), M ? 6 / 255 : 0);
     if (m) { const u = K.pc; gl.uniform4f(U.G, K.x0 + K.X - 17 * u, K.Y - 21 * u, 34 * u, 62 * u); gl.uniform4f(U.C, K.x0 + K.X + comb.X * u, K.Y - (comb.Z + 9) * u, comb.a, c?.x ? comb.on : 0); gl.uniform4f(U.Q, ...K.comb); gl.uniform4f(U.E, ...K.teeth, comb.up); gl.uniform3f(U.A, u, comb.air, t); gl.uniform1f(U.D, c?.w ? max(0, log2(c.w / K.comb[2] / p) - .2) : 0); }
     gl.drawArrays(gl.TRIANGLES, 0, 3); drawn++; };
@@ -176,13 +190,13 @@ void main(){
     if (fp < .5) { hand(dt); settle(dt); comb.air += ((hero && comb.idle < 25 ? .13 : 0) - comb.air) * (1 - exp(-dt * 1.5)); if (comb.air > .004) go = 1; }
     // the film never runs away from its decoder: it waits until the picture it stands on has come, half a second at most; and it begins when the hair is combed
     const wait0 = fp < .5 && to > .5 && (comb.on > .35 || done < .97), gap = wait0 ? 0 : to - fp, mv = dt * (150 + 4 * abs(gap)); if (abs(gap) > 1e-3) dir = sign(gap); const have = !!(dec && F && cache.size && F.at[min(LAST, Math.ceil(fp)) + 1] <= F.got), wait = have && abs(shown[0] - fp) > 8; held = wait ? held + dt : 0;
-    const old = fp; if (!wait || held > .5) fp = abs(gap) <= mv ? fp + gap : fp + dir * mv; if (abs(to - fp) > .004) { rest = 0; go = 1; } else { fp = to; if (rest < 1) go = 1; rest = min(1, rest + dt / .25); }
+    const old = fp; if (!wait || held > .5) fp = abs(gap) <= mv ? fp + gap : fp + dir * mv; if (abs(to - old) > .004) { rest = 0; from = off *= exp(-dt * 10); go = 1; } else { fp = to; if (rest < 1) go = 1; rest = min(1, rest + dt / .5); off = lp(from, round(fp) - fp, ss(0, 1, rest)); }   // when the scroll rests the film glides on to the nearest whole picture, and back to its place when it goes on
     // words: on only while scroll and picture are both there
     const f = fOf(fp), i = round(g), IO = kind == 'm' ? [i ? .30 : 0, i ? .30 : .02] : [IN[i], OUT[i]], inn = v => v >= i - IO[0] && v <= i + IO[1], w = inn(g) && inn(f) ? i : -1; if (w != cap_) { cap_ = w; caps.forEach((e, j) => e.classList.toggle('on', j == w)); }
     // which pictures: the film, and over it the sharp one of the stop the scroll rests on. Without the film the sharp ones are all there is, one comes down over the other
     let A = 0, B = 0, k = 0; const first_ = fp < .5 && T.get(`img/a-${kind}.webp`)?.x && T.get(`img/b-${kind}.webp`)?.x;
-    if (F) { const far = abs(to - fp) > 24, a = min(LAST, far ? F.g * round(fp / F.g) : fp + 1e-4 | 0), b = far ? a : min(LAST, a + 1), fr = far ? 0 : fp - a; need(a); need(b); if (dec && dec.decodeQueueSize < 6) { if (far) for (const j of [1, 2, 3]) need(F.g * round((fp + dir * mv * j) / F.g)); else if (dir > 0) for (let j = 1; j < 5; j++) need(min(LAST, b + j)); else { const k0 = a - a % F.g; if (a - k0 < F.g - 1) need(k0 - 1); } }
-      const u = cache.get(a), v = cache.get(b); if (u && (v || fr < .02)) { A = u; B = v || u; shown = [a, v ? b : a]; k = lp(ss(.12, .88, fr), fr > .5 ? 1 : 0, rest); } else if (u || v) { A = B = u || v; shown = [u ? a : b, u ? a : b]; } else { let n = -1; for (const c of cache.keys()) if (n < 0 || abs(c - fp) < abs(n - fp)) n = c; if (n >= 0) { A = B = cache.get(n); shown = [n, n]; } } }
+    if (F) { const far = abs(to - fp) > 24, z = max(0, fp + off), a = min(LAST, far ? F.g * round(fp / F.g) : z + 1e-4 | 0), b = far ? a : min(LAST, a + 1), fr = far ? 0 : z - a; push = 0; need(a); need(b); if (dec && dec.decodeQueueSize < 6) { if (far) for (const j of [1, 2, 3]) need(F.g * round((fp + dir * mv * j) / F.g)); else if (dir > 0) for (let j = 1; j < 5; j++) need(min(LAST, b + j)); else { const k0 = a - a % F.g; if (a - k0 < F.g - 1) need(k0 - 1); } }
+      const u = cache.get(a), v = cache.get(b); if (u && (v || fr < .02)) { A = u; B = v || u; shown = [a, v ? b : a]; k = v ? fr : 0; if (v && b > a && F.flow) push = F.flow(a); } else if (u || v) { A = B = u || v; shown = [u ? a : b, u ? a : b]; } else { let n = -1; for (const c of cache.keys()) if (n < 0 || abs(c - fp) < abs(n - fp)) n = c; if (n >= 0) { A = B = cache.get(n); shown = [n, n]; } } }
     const run_ = !!A && (abs(shown[0] - fp) < 14 || have && held < .5), st = max(1, round(f)), here = i > 0 && abs(f - st) < .012, want = fp < .5 && !A ? '' : name(st), e = want && (here || !run_ || st == 6 && f > 5.7) && load(want);
     if (run_ && !here) { if (wipe > 0 && next && T.get(next)?.x) { sharp = next; next = ''; wipe = 0; } if (ks > 0) { ks = max(0, ks - dt / .10); go = 1; } }
     else if (e?.x && fp > .5) { if (!sharp || ks <= 0 || !T.get(sharp)?.x) { const d = `img/s6${kind == 'm' ? '-m' : ''}.webp`; sharp = want; next = ''; wipe = 0; ks = run_ ? max(ks, .001) : 1; if (st == 6 && want != d && T.get(d)?.x) { sharp = d; next = want; wipe = .001; } } else if (want != sharp && want != next) { if (next && wipe > .5) sharp = next; next = want; wipe = .001; } if (ks < 1) { ks = min(1, ks + dt / .24); go = 1; } if (next) { wipe = min(1, wipe + dt / (run_ ? .75 : .45)); go = 1; if (wipe >= 1) { sharp = next; next = ''; wipe = 0; thrift(); } } }
@@ -212,6 +226,6 @@ void main(){
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 60); }); new IntersectionObserver(e => { seen = e[0].isIntersecting; go = 1; }, { rootMargin: '10%' }).observe(sec);
   cv.addEventListener('webglcontextlost', () => { seen = false; setTimeout(function again() { if (document.hidden) return document.addEventListener('visibilitychange', again, { once: true }); S.glLost = (ago() < 6e4 ? +S.glLost || 0 : 0) + 1; S.glAt = Date.now(); location.reload(); }, 300); });
   // for the tests and for the loading picture: the first screen as large as its pictures
-  window.HH = { T, comb, mk, cache, hold(f) { held_ = f; go = 1; }, get at() { return at; }, get fp() { return fp; }, get done() { return done; }, get film() { return F; }, get shown() { return shown; }, get sharp() { return [sharp, ks, next, wipe]; }, shot() { const a = T.get(`img/a-${kind}.webp`), b = T.get(`img/b-${kind}.webp`); cv.width = a.w; cv.height = a.h; Object.assign(comb, { X: HOME[0], Z: HOME[1], a: 0, up: 0, on: 1, air: 0 }); draw(1, a.x, b.x, 0, [1, 0, 0], a.h, a.w / K.w); const u = cv.toDataURL('image/png'); size(); return u; } };
+  window.HH = { T, comb, mk, cache, hold(f) { held_ = f; go = 1; }, get at() { return at; }, get fp() { return fp; }, get z() { return fp + off; }, get done() { return done; }, get film() { return F; }, get shown() { return shown; }, get sharp() { return [sharp, ks, next, wipe]; }, shot() { const a = T.get(`img/a-${kind}.webp`), b = T.get(`img/b-${kind}.webp`); cv.width = a.w; cv.height = a.h; Object.assign(comb, { X: HOME[0], Z: HOME[1], a: 0, up: 0, on: 1, air: 0 }); draw(1, a.x, b.x, 0, [1, 0, 0], a.h, a.w / K.w); const u = cv.toDataURL('image/png'); size(); return u; } };
   size();
 })();
