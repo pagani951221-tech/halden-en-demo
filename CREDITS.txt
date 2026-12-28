@@ -7,13 +7,18 @@ Photo img/consult.jpg: @unsplashbydan, https://unsplash.com/photos/PnDr2j28gXA, 
 
 Fonts: Red Hat Display, Red Hat Text (SIL Open Font License, via Google Fonts)
 
-Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-24
-hero    / @viniciusamano / https://unsplash.com/photos/VFZF_pzTVBA
-wash    / @ferhadd       / https://unsplash.com/photos/V2HDOQTJh3o
-side    /                  https://unsplash.com/photos/NYpC-nLLxQw
-curls   /                  https://unsplash.com/photos/ZmxIIVhsQ_8
-gold    /                  https://unsplash.com/photos/RpFQdgJ9gQw
-strands /                  https://unsplash.com/photos/mWltIZMZxhc
-bob     /                  https://unsplash.com/photos/EMeWJb_RuoQ
-long    /                  https://unsplash.com/photos/W6cwaL7PMSw
-They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words. ph/sweep.webp is made from the hair in strands. No AI-generated images.
+Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-24 and 2026-12-28
+hero    / @viniciusamano   / https://unsplash.com/photos/VFZF_pzTVBA
+wash    / @ferhadd         / https://unsplash.com/photos/V2HDOQTJh3o
+side    /                    https://unsplash.com/photos/NYpC-nLLxQw
+curls   /                    https://unsplash.com/photos/ZmxIIVhsQ_8
+gold    /                    https://unsplash.com/photos/RpFQdgJ9gQw
+strands /                    https://unsplash.com/photos/mWltIZMZxhc
+bob     /                    https://unsplash.com/photos/EMeWJb_RuoQ
+long    /                    https://unsplash.com/photos/W6cwaL7PMSw
+mirrorw / @acareimon       / https://unsplash.com/photos/netaAK35IUc
+natural / @motoki          / https://unsplash.com/photos/S2451Qv7Cqs
+print   / @zakneilson      / https://unsplash.com/photos/sPNus5oYw0k
+ear     / @zulfugarkarimov / https://unsplash.com/photos/UlYxR7W39WQ
+call    / @joecalih        / https://unsplash.com/photos/bLwHevBwxK0
+They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words or in the drawing one walks through. ph/sweep.webp is made from the hair in strands. The wall one walks into, with its mirror, shelves and the ten locks of hair, is our own 3D model. No AI-generated images.
